@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Toolbox QR Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Toolbox QR Generator</h1>
+</header>
+
+<div id="main">
+
+  <!-- ---------------- Bottom Navigation 🔥 ---------------- -->
+  <div class="bottom-nav">
+      <button onclick="openTab('calculator')">Calculator</button>
+      <button onclick="openTab('converter')">Converter</button>
+      <button onclick="openTab('qrgen')">QR Generator</button>
+  </div>
+
+  <!-- ---------------- Calculator Screen ---------------- -->
+  <div class="screen" id="calculator">
+      <div class="calc-display" id="calcDisplay">0</div>
+      <div class="calc-buttons">
+          <button onclick="press('7')">7</button>
+          <button onclick="press('8')">8</button>
+          <button onclick="press('9')">9</button>
+          <button class="op" onclick="press('/')">÷</button>
+
+          <button onclick="press('4')">4</button>
+          <button onclick="press('5')">5</button>
+          <button onclick="press('6')">6</button>
+          <button class="op" onclick="press('*')">×</button>
+
+          <button onclick="press('1')">1</button>
+          <button onclick="press('2')">2</button>
+          <button onclick="press('3')">3</button>
+          <button class="op" onclick="press('-')">−</button>
+
+          <button onclick="press('0')">0</button>
+          <button onclick="press('.')">.</button>
+          <button onclick="calculate()">=</button>
+          <button class="op" onclick="press('+')">+</button>
+
+          <button class="clear" onclick="clearCalc()">CLEAR</button>
+      </div>
+  </div>
+
+  <!-- ---------------- Converter Screen ---------------- -->
+  <div class="screen" id="converter">
+      <h2>Weight Converter</h2>
+      <input id="kg" type="number" placeholder="Kg value" oninput="convertWeight()"/>
+      <p id="lbs">Pounds: 0</p>
+  </div>
+
+  <!-- ---------------- QR Generator Screen ---------------- -->
+  <div class="screen" id="qrgen">
+      <h2>QR Generator</h2>
+
+      <select id="qrType" onchange="changeQRInput()">
+          <option value="text">Text</option>
+          <option value="number">Number</option>
+          <option value="url">Website URL</option>
+          <option value="file">File</option>
+          <option value="image">Image</option>
+      </select>
+
+      <input id="qrInput" type="text" placeholder="Enter text">
+
+      <input id="fileInput" type="file" style="display:none">
+
+      <button onclick="generateQR()">Generate QR</button>
+
+      <div id="qrcode"></div>
+
+      <button id="downloadBtn" onclick="downloadQR()" style="display:none">Download QR</button>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

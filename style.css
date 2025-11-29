@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #4FACFE, #00F2FE);
+  color: #fff;
+  text-align: center;
+}
+
+header {
+  background: rgba(255,255,255,0.2);
+  padding: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255,255,255,0.3);
+  padding: 10px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  backdrop-filter: blur(8px);
+}
+
+.bottom-nav button {
+  flex: 1;
+  padding: 10px;
+  background: white;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  margin: 5px;
+  font-weight: bold;
+}
+
+.screen {
+  display: none;
+  padding-bottom: 70px;
+}
+
+/* Calculator */
+.calc-display {
+  background: rgba(0,0,0,0.3);
+  padding: 20px;
+  margin: 15px;
+  border-radius: 12px;
+  font-size: 32px;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 15px;
+}
+
+.calc-buttons button {
+  padding: 15px;
+  font-size: 20px;
+  background: #ffffff;
+  color: #333;
+  border: none;
+  border-radius: 10px;
+}
+
+.clear {
+  grid-column: span 4;
+  background: red !important;
+  color: #fff !important;
+}
+
+.op {
+  background: #ffcc00 !important;
+}
+
+/* QR */
+#qrcode {
+  margin-top: 20px;
+}
